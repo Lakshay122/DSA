@@ -1,0 +1,26 @@
+class Solution {
+public:
+    // int ans= INT_MIN;
+    int solve(vector<int>& nums, int index) {
+
+        if (index < nums.size())
+            return max(nums[index] + solve(nums, index + 2),
+                       solve(nums, index + 1));
+        return 0;
+    }
+
+    int rob(vector<int>& nums) {
+        // have choice should i include or not so in ech step max ans
+        int n = nums.size();
+        if(n==1) return nums[0];
+        if(n==2) return max(nums[0], nums[1]);
+        vector<int> dp(n+1,-1);
+        dp[0] = nums[0];
+        dp[1] = max(nums[0], nums[1]);
+        for(int i=2;i<n;i++){
+            dp[i] = max(dp[i-1], nums[i]+dp[i-2]);
+        }
+       return dp[n-1];
+        
+    }
+};
